@@ -18,7 +18,5 @@ public class AssinaturaRepository : IAssinaturasRepository
     public async Task InserirAsync(Assinatura assinatura)
     {
         await _context.Assinaturas.AddAsync(assinatura);
-
-        await _context.SaveChangesAsync();
     }
 }

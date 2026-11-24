@@ -11,6 +11,8 @@ public static class DependencyInjection
         services.AddDbContext<FiapfyDbContext>(options =>
             options.UseSqlite("Data Source=fiapfy.db"));
 
+        services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<FiapfyDbContext>());
+
         services.AddScoped<IAssinaturasRepository, AssinaturaRepository>();
 
         return services;

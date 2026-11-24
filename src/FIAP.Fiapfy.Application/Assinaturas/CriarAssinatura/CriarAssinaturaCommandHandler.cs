@@ -8,12 +8,12 @@ namespace FIAP.Fiapfy.Application.Assinaturas.CriarAssinatura;
 public class CriarAssinaturaCommandHandler : IRequestHandler<CriarAssinaturaCommand, ErrorOr<Assinatura>>
 {
     private readonly IAssinaturasRepository _assinaturaRepository;
-    //private readonly IUnitOfWork _unitOfWork;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public CriarAssinaturaCommandHandler(IAssinaturasRepository assinaturaRepository/*, IUnitOfWork unitOfWork*/)
+    public CriarAssinaturaCommandHandler(IAssinaturasRepository assinaturaRepository, IUnitOfWork unitOfWork)
     {
         _assinaturaRepository = assinaturaRepository;
-        //_unitOfWork = unitOfWork;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task<ErrorOr<Assinatura>> Handle(CriarAssinaturaCommand request, CancellationToken cancellationToken)
@@ -26,7 +26,7 @@ public class CriarAssinaturaCommandHandler : IRequestHandler<CriarAssinaturaComm
         };
 
         await _assinaturaRepository.InserirAsync(assinatura);
-        //await _unitOfWork.CommitAsync();
+        await _unitOfWork.CommitAsync();
 
         return assinatura;
     }

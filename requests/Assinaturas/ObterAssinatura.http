@@ -1,5 +1,5 @@
 @host=http://localhost:5249
 
-@assinaturaId=711EEBB2-80F6-487C-A243-C9A97B347BF0
+@assinaturaId=7b0882ed-2630-4fbe-801d-c388e322043f
 
 GET {{host}}/Assinaturas/{{assinaturaId}}
