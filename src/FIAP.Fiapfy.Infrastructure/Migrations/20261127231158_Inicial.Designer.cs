@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FIAP.Fiapfy.Infrastructure.Migrations
 {
     [DbContext(typeof(FiapfyDbContext))]
-    [Migration("20261120000714_Inicial")]
+    [Migration("20261127231158_Inicial")]
     partial class Inicial
     {
         /// <inheritdoc />
