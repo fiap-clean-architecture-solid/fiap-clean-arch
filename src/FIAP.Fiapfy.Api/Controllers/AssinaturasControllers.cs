@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using FIAP.Fiapfy.Contracts.Assinaturas;
 using FIAP.Fiapfy.Application.Assinaturas.CriarAssinatura;
 using MediatR;
+using Ardalis.SmartEnum;
 
 namespace FIAP.Fiapfy.Api.Controllers;
 
@@ -24,7 +25,7 @@ public class AssinaturasController : ControllerBase
         var assinaturas = await _mediator.Send(query);
 
         return assinaturas.MatchFirst(
-            assinatura => Ok(new AssinaturaResponse(assinatura.Id, Enum.Parse<TipoAssinaturaEnum>(assinatura.TipoAssinatura))),
+            assinatura => Ok(new AssinaturaResponse(assinatura.Id, Enum.Parse<TipoAssinaturaEnum>(assinatura.TipoAssinatura.Name))),
             error => Problem()
         );
     }
@@ -33,7 +34,15 @@ public class AssinaturasController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CriarAssinatura(CriarAssinaturaRequest request)
     {
-        var command = new CriarAssinaturaCommand(request.TipoAssinatura.ToString(), request.UsuarioId);
+        if (!Domain.Assinaturas.TipoAssinaturaEnum
+                    .TryFromName(request.TipoAssinatura.ToString(), out var tipoAssinatura))
+        {
+            return Problem(
+                detail: $"Tipo de assinatura '{request.TipoAssinatura}' não é válido.",
+              statusCode: StatusCodes.Status400BadRequest);
+        }
+
+        var command = new CriarAssinaturaCommand(tipoAssinatura, request.UsuarioId);
 
         var criarAssinaturaResultado = await _mediator.Send(command);
 

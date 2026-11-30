@@ -19,12 +19,14 @@ namespace FIAP.Fiapfy.Infrastructure.Migrations
             modelBuilder.Entity("FIAP.Fiapfy.Domain.Assinaturas.Assinatura", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("TipoAssinatura")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
+                    b.Property<int>("TipoAssinatura")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("_usuarioId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("UsuarioId");
 
                     b.HasKey("Id");
 

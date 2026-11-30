@@ -19,11 +19,7 @@ public class CriarAssinaturaCommandHandler : IRequestHandler<CriarAssinaturaComm
     public async Task<ErrorOr<Assinatura>> Handle(CriarAssinaturaCommand request, CancellationToken cancellationToken)
     {
         //Criando Assinatura
-        var assinatura = new Assinatura
-        {
-            Id = Guid.NewGuid(),
-            TipoAssinatura = request.TipoAssinatura
-        };
+        var assinatura = new Assinatura(request.TipoAssinatura, request.UsuarioId);
 
         await _assinaturaRepository.InserirAsync(assinatura);
         await _unitOfWork.CommitAsync();

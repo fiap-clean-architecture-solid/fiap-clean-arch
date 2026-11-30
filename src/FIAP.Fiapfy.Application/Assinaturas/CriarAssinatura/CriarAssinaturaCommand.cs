@@ -4,4 +4,5 @@ using MediatR;
 
 namespace FIAP.Fiapfy.Application.Assinaturas.CriarAssinatura;
 
-public record CriarAssinaturaCommand(string TipoAssinatura, Guid UsuarioId) : IRequest<ErrorOr<Assinatura>>;
+public record CriarAssinaturaCommand(TipoAssinaturaEnum TipoAssinatura, Guid UsuarioId) 
+                                            : IRequest<ErrorOr<Assinatura>>;

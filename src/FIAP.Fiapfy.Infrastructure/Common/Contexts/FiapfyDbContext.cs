@@ -11,6 +11,11 @@ public class FiapfyDbContext : DbContext, IUnitOfWork
     public DbSet<Assinatura> Assinaturas { get; set; }
 
 
+    override protected void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(FiapfyDbContext).Assembly);
+    }
+    
     public async Task CommitAsync()
     {
         await base.SaveChangesAsync();

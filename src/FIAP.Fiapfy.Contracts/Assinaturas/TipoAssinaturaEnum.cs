@@ -7,5 +7,5 @@ public enum TipoAssinaturaEnum
 {
     Gratuita, 
     Basica,
-    Pro
+    Pro,
 }
