@@ -1,0 +1,1 @@
+public record CriarPlaylistRequest(string Nome);

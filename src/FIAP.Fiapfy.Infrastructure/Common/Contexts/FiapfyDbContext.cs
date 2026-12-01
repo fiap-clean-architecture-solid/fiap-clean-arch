@@ -1,5 +1,6 @@
 using FIAP.Fiapfy.Application.Common.Interfaces;
 using FIAP.Fiapfy.Domain.Assinaturas;
+using FIAP.Fiapfy.Domain.Playlists;
 using Microsoft.EntityFrameworkCore;
 
 public class FiapfyDbContext : DbContext, IUnitOfWork
@@ -9,6 +10,7 @@ public class FiapfyDbContext : DbContext, IUnitOfWork
     }
 
     public DbSet<Assinatura> Assinaturas { get; set; }
+    public DbSet<Playlist> Playlists { get; set; }
 
 
     override protected void OnModelCreating(ModelBuilder modelBuilder)

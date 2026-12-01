@@ -4,6 +4,7 @@ namespace FIAP.Fiapfy.Application.Common.Interfaces;
 
 public interface IAssinaturasRepository
 {
+    Task<Assinatura?> ObterPorIdAsync(Guid id);
     Task InserirAsync(Assinatura assinatura);
-    Task<Assinatura?> ObterPorIdAsync(Guid id); 
+    Task AtualizarAsync(Assinatura assinatura);     
 }

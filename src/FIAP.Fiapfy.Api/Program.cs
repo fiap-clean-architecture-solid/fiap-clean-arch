@@ -11,6 +11,8 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddApplication().AddInfrastructure();
 
+builder.Services.AddProblemDetails();
+
 
 var app = builder.Build();
 
@@ -19,6 +21,8 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.UseExceptionHandler();
 
 app.UseHttpsRedirection();
 

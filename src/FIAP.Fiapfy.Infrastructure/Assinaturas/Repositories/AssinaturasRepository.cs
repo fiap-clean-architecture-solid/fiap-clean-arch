@@ -19,4 +19,10 @@ public class AssinaturaRepository : IAssinaturasRepository
     {
         await _context.Assinaturas.AddAsync(assinatura);
     }
+
+    public async Task AtualizarAsync(Assinatura assinatura)
+    {
+        _context.Assinaturas.Update(assinatura);
+        await Task.CompletedTask;
+    }
 }

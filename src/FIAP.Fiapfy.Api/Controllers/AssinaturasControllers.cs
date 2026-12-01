@@ -6,9 +6,8 @@ using Ardalis.SmartEnum;
 
 namespace FIAP.Fiapfy.Api.Controllers;
 
-[ApiController]
 [Route("[controller]")]
-public class AssinaturasController : ControllerBase
+public class AssinaturasController : ApiController
 {
     private readonly ISender _mediator;
 

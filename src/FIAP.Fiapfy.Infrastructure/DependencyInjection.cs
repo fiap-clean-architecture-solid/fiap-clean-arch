@@ -14,6 +14,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(provider => provider.GetRequiredService<FiapfyDbContext>());
 
         services.AddScoped<IAssinaturasRepository, AssinaturaRepository>();
+        services.AddScoped<IPlaylistsRepository, PlaylistsRepository>();
 
         return services;
     }

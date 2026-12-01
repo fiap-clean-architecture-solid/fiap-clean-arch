@@ -32,6 +32,24 @@ namespace FIAP.Fiapfy.Infrastructure.Migrations
 
                     b.ToTable("Assinaturas");
                 });
+
+            modelBuilder.Entity("FIAP.Fiapfy.Domain.Playlists.Playlist", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("AssinaturaId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Playlists");
+                });
 #pragma warning restore 612, 618
         }
     }

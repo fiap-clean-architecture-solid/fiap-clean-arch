@@ -1,0 +1,1 @@
+public record PlaylistResponse(Guid Id, string Nome);
