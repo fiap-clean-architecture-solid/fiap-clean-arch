@@ -24,6 +24,11 @@ namespace FIAP.Fiapfy.Infrastructure.Migrations
                     b.Property<int>("TipoAssinatura")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("_playlistsIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("PlaylistIds");
+
                     b.Property<Guid>("_usuarioId")
                         .HasColumnType("TEXT")
                         .HasColumnName("UsuarioId");

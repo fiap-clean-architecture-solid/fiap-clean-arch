@@ -19,5 +19,9 @@ public class AssinaturaConfiguration : IEntityTypeConfiguration<Assinatura>
             .HasConversion(
                 tipoAssinatura => tipoAssinatura.Value,
                 value => TipoAssinaturaEnum.FromValue(value));
+
+        builder.Property<List<Guid>>("_playlistsIds")
+            .HasColumnName("PlaylistIds")
+            .HasListOfIdsConverter();
     }
 }
