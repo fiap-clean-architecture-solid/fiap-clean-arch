@@ -1,5 +1,6 @@
 using ErrorOr;
 using FIAP.Fiapfy.Application.Common.Interfaces;
+using FIAP.Fiapfy.Application.Playlists.CriarPlaylist;
 using FIAP.Fiapfy.Domain.Playlists;
 using MediatR;
 
