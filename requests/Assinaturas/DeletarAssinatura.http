@@ -1,0 +1,4 @@
+@host=http://localhost:5249
+@assinaturaId=a62c5e76-f483-4e18-bf4c-35c0658fa979
+
+DELETE {{host}}/Assinaturas/{{assinaturaId}}

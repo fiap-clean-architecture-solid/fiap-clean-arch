@@ -24,14 +24,13 @@ namespace FIAP.Fiapfy.Infrastructure.Migrations
                     b.Property<int>("TipoAssinatura")
                         .HasColumnType("INTEGER");
 
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("_playlistsIds")
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("PlaylistIds");
-
-                    b.Property<Guid>("_usuarioId")
-                        .HasColumnType("TEXT")
-                        .HasColumnName("UsuarioId");
 
                     b.HasKey("Id");
 
@@ -54,6 +53,24 @@ namespace FIAP.Fiapfy.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Playlists");
+                });
+
+            modelBuilder.Entity("Fiap.Fiapfy.Domain.Usuarios.Usuario", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("AssinaturaId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Usuarios");
                 });
 #pragma warning restore 612, 618
         }

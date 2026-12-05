@@ -6,5 +6,6 @@ public interface IAssinaturasRepository
 {
     Task<Assinatura?> ObterPorIdAsync(Guid id);
     Task InserirAsync(Assinatura assinatura);
-    Task AtualizarAsync(Assinatura assinatura);     
+    Task AtualizarAsync(Assinatura assinatura);   
+    Task DeletarAsync(Assinatura assinatura);  
 }

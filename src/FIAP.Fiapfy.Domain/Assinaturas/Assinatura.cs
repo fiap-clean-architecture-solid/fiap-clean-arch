@@ -12,13 +12,13 @@ public class Assinatura
     private readonly List<Guid> _playlistsIds = new();
 
 
-    private readonly Guid _usuarioId;
+    public Guid UsuarioId { get; }
 
     public Assinatura(TipoAssinaturaEnum tipoAssinatura, Guid usuarioId, Guid? id = null)
     {
         Id = id ?? Guid.NewGuid();
         TipoAssinatura = tipoAssinatura;
-        _usuarioId = usuarioId;
+        UsuarioId = usuarioId;
     }
 
     //EF

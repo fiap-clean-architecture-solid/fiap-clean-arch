@@ -12,8 +12,7 @@ public class AssinaturaConfiguration : IEntityTypeConfiguration<Assinatura>
         builder.Property(a => a.Id)
             .ValueGeneratedNever();
 
-        builder.Property("_usuarioId")
-            .HasColumnName("UsuarioId");
+        builder.Property(a => a.UsuarioId).IsRequired();
 
         builder.Property(a => a.TipoAssinatura)
             .HasConversion(

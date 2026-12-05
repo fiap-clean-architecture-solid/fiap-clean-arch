@@ -1,9 +1,9 @@
 @host=http://localhost:5249
-@assinaturaId=12075f6b-289b-4c03-8e84-c2881d8d4da2
+@assinaturaId=a62c5e76-f483-4e18-bf4c-35c0658fa979
 
 POST {{host}}/assinaturas/{{assinaturaId}}/playlists
 Content-Type: application/json
 
 {
-    "Nome": "Wo"
+    "Nome": "Old but gold"
 }

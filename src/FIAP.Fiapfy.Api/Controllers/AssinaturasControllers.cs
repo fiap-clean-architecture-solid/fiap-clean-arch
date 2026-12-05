@@ -53,4 +53,14 @@ public class AssinaturasController : ApiController
         );
     }
 
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeletarAssinaturaAsync(Guid id)
+    {
+        var comando = new DeletarAssinaturaCommand(id);
+        var deletarAssinaturaResultado = await _mediator.Send(comando);
+
+        return deletarAssinaturaResultado.Match(
+            _ => NoContent(),
+            Problem);
+    }
 }

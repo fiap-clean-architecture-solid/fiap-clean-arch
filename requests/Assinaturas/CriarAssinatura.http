@@ -1,11 +1,11 @@
 @host=http://localhost:5249
-@usuarioId=ae58c71e-5ab8-4d22-992c-5bdc196b8f3f
+@usuarioId=c9ea7daf-70e4-4c1f-a9cc-cd68b42ef26b
 
 POST {{host}}/Assinaturas
 Content-Type: application/json
 
 {
-    "TipoAssinatura": "Gratuita",
+    "TipoAssinatura": "Pro",
     "UsuarioId": "{{usuarioId}}"
 }
 

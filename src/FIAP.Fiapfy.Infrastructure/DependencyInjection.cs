@@ -15,6 +15,7 @@ public static class DependencyInjection
 
         services.AddScoped<IAssinaturasRepository, AssinaturaRepository>();
         services.AddScoped<IPlaylistsRepository, PlaylistsRepository>();
+        services.AddScoped<IUsuariosRepository, UsuariosRepository>();
 
         return services;
     }

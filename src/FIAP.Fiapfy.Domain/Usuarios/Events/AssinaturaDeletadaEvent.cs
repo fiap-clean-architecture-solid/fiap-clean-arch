@@ -1,0 +1,1 @@
+public record AssinaturaDeletadaEvent(Guid AssinaturaId) : IDomainEvent;
